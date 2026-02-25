@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chef Buster Cuisine | Culinary Artistry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@300;400;500;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #09090b;
+            --accent-gold: #ea580c;
+            --neon-blue: #f59e0b;
+        }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-dark); 
+            color: #e4e4e7; 
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, .accent-font { 
+            font-family: 'Oswald', sans-serif; 
+            text-transform: uppercase; 
+            letter-spacing: 0.05em; 
+        }
+
+        /* Hero Background Modes */
+        .hero-bg {
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            transition: background 0.5s ease-in-out;
+        }
+
+        .hero-night {
+            background: radial-gradient(circle at center, rgba(9, 9, 11, 0.5) 0%, rgba(9, 9, 11, 1) 90%), 
+                        url('https://images.unsplash.com/photo-1554679665-f5537f187268?q=80&w=2070&auto=format&fit=crop');
+        }
+
+        .hero-day {
+            background: radial-gradient(circle at center, rgba(9, 9, 11, 0.2) 0%, rgba(9, 9, 11, 0.8) 100%), 
+                        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=2074&auto=format&fit=crop');
+        }
+
+        /* Neon Text Effect */
+        .neon-text {
+            font-family: 'Permanent Marker', cursive;
+            color: #fff;
+            text-shadow:
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px var(--neon-blue),
+                0 0 40px var(--neon-blue),
+                0 0 80px var(--neon-blue);
+            text-transform: none;
+            letter-spacing: normal;
+        }
+
+        /* Custom Logo Badge CSS */
+        .logo-badge {
+            border: 2px solid rgba(255,255,255,0.1);
+            background: radial-gradient(circle, rgba(20,20,20,0.9) 0%, rgba(0,0,0,0.9) 100%);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Toast Animation */
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+        .toast-enter { animation: slideIn 0.3s forwards; }
+        .toast-exit { animation: slideOut 0.3s forwards; }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-600 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-black/60 backdrop-blur-md border-b border-white/5" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Brand -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 border border-white/20 flex items-center justify-center font-bold text-xl accent-font tracking-tighter group-hover:border-amber-500 transition-colors rounded overflow-hidden">
+                    <img src="https://scontent.fmnl7-1.fna.fbcdn.net/v/t39.30808-1/293062451_415344233943612_2309683579709414901_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=103&ccb=1-7&_nc_sid=2d3e12&_nc_eui2=AeFZGORM45__06RNRFhA7odIV48hctS7Bp5XjyFy1LsGnipVw0pb3MoietSBCjBKxvrE3CWrjE0ezyHE3cQ9w0sZ&_nc_ohc=aPRslW1vUFcQ7kNvwGFlI-Y&_nc_oc=AdlGruDqsQD7vhoAsy08jT-XdgRU0PNiYz4oOqg2n_Lc9EFPq0ZXxS3dFcdKHq0BdDBiclx5OlQclogRIsPuzsYI&_nc_zt=24&_nc_ht=scontent.fmnl7-1.fna&_nc_gid=hVkI6AOiixdyzG0MNFXfew&oh=00_AfuSJUfbShJpPyq7LjhfpGxew3Bzr-FH_14v0Fe6XsCVEw&oe=69A41A04" alt="Chef Buster Logo" class="w-full h-full object-cover">
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8 text-sm tracking-wider font-medium text-zinc-400">
+                <a href="#events" class="hover:text-white transition-colors">Events</a>
+                <a href="#menu" class="hover:text-white transition-colors">Menu</a>
+                <a href="#gallery" class="hover:text-white transition-colors">Gallery</a>
+                <a href="#location" class="hover:text-white transition-colors">Location</a>
+                <a href="#reservation" class="border border-white/20 px-5 py-2 hover:bg-white hover:text-black transition-all">COMING SOON</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden flex items-center gap-2 border border-white/20 px-3 py-1.5 rounded hover:bg-white/5 transition-colors">
+                <span class="text-xs font-bold uppercase tracking-widest">Menu</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-black/95 border-b border-white/10 backdrop-blur-xl flex flex-col items-center py-6 space-y-6">
+            <a href="#events" class="mobile-link text-lg accent-font">Events</a>
+            <a href="#menu" class="mobile-link text-lg accent-font">Menu</a>
+            <a href="#gallery" class="mobile-link text-lg accent-font">Gallery</a>
+            <a href="#location" class="mobile-link text-lg accent-font">Location</a>
+            <a href="#reservation" class="mobile-link text-lg accent-font text-amber-500">Coming Soon</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero-section" class="hero-bg hero-night min-h-screen flex flex-col justify-center items-center text-center px-4 relative pt-20">
+        
+        <!-- Day/Night Toggle Switch -->
+        <div class="absolute top-24 md:top-28 right-6 md:right-12 z-20 flex items-center gap-3 bg-black/50 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 shadow-xl">
+            <!-- Sun Icon -->
+            <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-500 transition-colors duration-300"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            
+            <!-- Switch -->
+            <button id="theme-toggle" class="w-12 h-6 rounded-full bg-zinc-700 relative transition-colors focus:outline-none cursor-pointer border border-white/20">
+                <div id="toggle-circle" class="w-5 h-5 bg-white rounded-full absolute top-[1px] left-[1px] transition-transform duration-300 translate-x-6 shadow-sm"></div>
+            </button>
+
+            <!-- Moon Icon -->
+            <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-500 transition-colors duration-300"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </div>
+
+        <!-- Recreated Logo Badge - Scaled for mobile -->
+        <div class="logo-badge w-48 h-48 md:w-64 md:h-64 rounded-xl flex flex-col justify-center items-center mb-6 md:mb-8 relative z-10 overflow-hidden">
+            <img src="https://scontent.fmnl7-1.fna.fbcdn.net/v/t39.30808-1/293062451_415344233943612_2309683579709414901_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=103&ccb=1-7&_nc_sid=2d3e12&_nc_eui2=AeFZGORM45__06RNRFhA7odIV48hctS7Bp5XjyFy1LsGnipVw0pb3MoietSBCjBKxvrE3CWrjE0ezyHE3cQ9w0sZ&_nc_ohc=aPRslW1vUFcQ7kNvwGFlI-Y&_nc_oc=AdlGruDqsQD7vhoAsy08jT-XdgRU0PNiYz4oOqg2n_Lc9EFPq0ZXxS3dFcdKHq0BdDBiclx5OlQclogRIsPuzsYI&_nc_zt=24&_nc_ht=scontent.fmnl7-1.fna&_nc_gid=hVkI6AOiixdyzG0MNFXfew&oh=00_AfuSJUfbShJpPyq7LjhfpGxew3Bzr-FH_14v0Fe6XsCVEw&oe=69A41A04" alt="Chef Buster Logo" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+        </div>
+        
+        <h2 class="text-xl md:text-3xl tracking-[0.1em] md:tracking-[0.2em] text-zinc-300 font-light z-10 px-4 uppercase">
+            Sain ka pa? <span class="text-amber-500 block md:inline mt-2 md:mt-0 font-medium">Chef Buster na!</span>
+        </h2>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+    </header>
+
+    <!-- Events Section (From Screenshot) -->
+    <section id="events" class="py-16 md:py-24 px-6 max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 md:gap-16 items-center">
+        <div>
+            <div class="text-xs tracking-[0.2em] text-zinc-500 mb-4">EXPERIENCES</div>
+            <h2 class="text-4xl md:text-6xl mb-6 leading-tight capitalize" style="text-transform: none; font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: -0.02em;">
+                Taste the extraordinary.
+            </h2>
+            <p class="text-zinc-400 font-light leading-relaxed max-w-md">
+                Join us for exclusive dining events where Chef Buster showcases seasonal ingredients and innovative techniques.
+            </p>
+        </div>
+
+        <!-- Neon Event Card -->
+        <div class="bg-[#111113] border border-white/5 p-6 md:p-8 rounded-2xl shadow-2xl relative overflow-hidden group hover:border-white/10 transition-colors">
+            <!-- Glow effect behind -->
+            <div class="absolute -top-20 -right-20 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl group-hover:bg-amber-500/20 transition-all duration-500"></div>
+            
+            <div class="flex justify-between items-start mb-8 relative z-10">
+                <div class="text-xs font-semibold text-zinc-400 uppercase tracking-widest">Coming Soon<br><span class="text-zinc-500 font-normal">Date TBA</span></div>
+                <span class="bg-white/5 border border-white/10 text-[10px] uppercase px-3 py-1 rounded-full text-zinc-300 tracking-wider">Limited</span>
+            </div>
+            
+            <h3 class="neon-text text-3xl md:text-4xl mb-6 relative z-10 transform -rotate-2">
+                Coming Soon
+            </h3>
+            
+            <div class="flex gap-3 mb-10 relative z-10">
+                <span class="text-[10px] bg-amber-900/30 text-amber-400 px-3 py-1 rounded-full border border-amber-500/20">#TASTINGMENU</span>
+                <span class="text-[10px] bg-amber-900/30 text-amber-400 px-3 py-1 rounded-full border border-amber-500/20">#CULINARYART</span>
+            </div>
+            
+            <a href="#" class="text-xs uppercase tracking-[0.2em] font-bold flex items-center gap-2 hover:text-amber-400 transition-colors relative z-10">
+                View Details <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-16 md:py-24 px-6 max-w-6xl mx-auto">
+        <div class="text-center mb-12 md:mb-16">
+            <h2 class="text-3xl md:text-5xl mb-3 md:mb-4">Chef's Selection</h2>
+            <p class="text-zinc-500 text-sm md:text-base">Signature dishes crafted from the finest ingredients.</p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-x-16 gap-y-8 md:gap-y-10">
+            <!-- Menu Item -->
+            <div class="flex justify-between items-end border-b border-white/10 pb-4 group">
+                <div class="pr-4">
+                    <h3 class="text-xl mb-1 group-hover:text-amber-500 transition-colors">Signature Truffle Pasta</h3>
+                    <p class="text-zinc-500 text-sm font-light">Hand-made fettuccine, wild mushrooms, rich truffle cream, parmigiano reggiano.</p>
+                </div>
+                <span class="text-xl font-bold font-mono text-zinc-300">₱350</span>
+            </div>
+            <!-- Menu Item -->
+            <div class="flex justify-between items-end border-b border-white/10 pb-4 group">
+                <div class="pr-4">
+                    <h3 class="text-xl mb-1 group-hover:text-amber-500 transition-colors">Pan-Seared Atlantic Salmon</h3>
+                    <p class="text-zinc-500 text-sm font-light">Lemon butter caper sauce, charred asparagus, garlic pomme purée.</p>
+                </div>
+                <span class="text-xl font-bold font-mono text-zinc-300">₱480</span>
+            </div>
+            <!-- Menu Item -->
+            <div class="flex justify-between items-end border-b border-white/10 pb-4 group">
+                <div class="pr-4">
+                    <h3 class="text-xl mb-1 group-hover:text-amber-500 transition-colors">Chef's Special Ribeye</h3>
+                    <p class="text-zinc-500 text-sm font-light">10oz Black Angus beef, roasted garlic herb butter, root vegetables.</p>
+                </div>
+                <span class="text-xl font-bold font-mono text-zinc-300">₱950</span>
+            </div>
+            <!-- Menu Item -->
+            <div class="flex justify-between items-end border-b border-white/10 pb-4 group">
+                <div class="pr-4">
+                    <h3 class="text-xl mb-1 group-hover:text-amber-500 transition-colors">Slow-Braised Beef Cheeks</h3>
+                    <p class="text-zinc-500 text-sm font-light">12-hour braise, red wine reduction, creamy mascarpone polenta.</p>
+                </div>
+                <span class="text-xl font-bold font-mono text-zinc-300">₱520</span>
+            </div>
+            <!-- Menu Item -->
+            <div class="flex justify-between items-end border-b border-white/10 pb-4 group">
+                <div class="pr-4">
+                    <h3 class="text-xl mb-1 group-hover:text-amber-500 transition-colors">Crispy Spiced Pork Belly</h3>
+                    <p class="text-zinc-500 text-sm font-light">Apple and celeriac purée, pickled fennel, rich mustard jus.</p>
+                </div>
+                <span class="text-xl font-bold font-mono text-zinc-300">₱380</span>
+            </div>
+            <!-- Menu Item -->
+            <div class="flex justify-between items-end border-b border-white/10 pb-4 group">
+                <div class="pr-4">
+                    <h3 class="text-xl mb-1 group-hover:text-amber-500 transition-colors">Artisan Burrata Salad</h3>
+                    <p class="text-zinc-500 text-sm font-light">Heirloom tomatoes, balsamic glaze, fresh sweet basil, sourdough crisp.</p>
+                </div>
+                <span class="text-xl font-bold font-mono text-zinc-300">₱320</span>
+            </div>
+        </div>
+        
+        <div class="mt-12 text-center">
+            <a href="#" class="inline-block border border-white/20 px-8 py-3 text-sm tracking-widest hover:bg-white hover:text-black transition-all">VIEW FULL MENU</a>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+    <!-- Featured Reel Section -->
+    <section id="reel" class="py-16 md:py-24 px-6 max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 md:gap-16 items-center">
+        <!-- The Reel (Left on desktop, bottom on mobile) -->
+        <div class="flex justify-center order-2 lg:order-1 relative w-full">
+            <!-- Decorative glow -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-64 bg-amber-500/20 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+            
+            <div class="bg-[#111113] p-2 md:p-4 rounded-3xl border border-white/10 shadow-2xl w-full relative group">
+                <!-- Autoplaying HTML5 Video (Landscape Mode) -->
+                <video id="promo-video" autoplay loop muted playsinline class="w-full aspect-video object-cover rounded-2xl block bg-black border border-white/5">
+                    <source src="https://res.cloudinary.com/dek3pndby/video/upload/v1771987207/AQPorOaroxG3R1njXQS4lk7S6_NYUenQWY5smOkEMrvw2SxNEj1KYrCk4io0PqPNyDeDNd7mM0V-whB4TfxhzDNSznPrHTc-Uw8T4iJ5rPiwkg_kvyhne.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                
+                <!-- Mute/Unmute Toggle Button -->
+                <button id="mute-btn" class="absolute bottom-6 right-6 md:bottom-8 md:right-8 bg-black/60 hover:bg-amber-600 backdrop-blur border border-white/20 p-3 rounded-full text-white transition-all z-10 cursor-pointer shadow-lg opacity-80 hover:opacity-100">
+                    <!-- Muted Icon (Default) -->
+                    <svg id="mute-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                    <!-- Unmuted Icon (Hidden initially) -->
+                    <svg id="unmute-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Text Content (Right on desktop, top on mobile) -->
+        <div class="order-1 lg:order-2">
+            <div class="text-xs tracking-[0.2em] text-zinc-500 mb-4">BEHIND THE SCENES</div>
+            <h2 class="text-4xl md:text-5xl mb-6 leading-tight capitalize" style="text-transform: none; font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: -0.02em;">
+                Watch the magic happen.
+            </h2>
+            <p class="text-zinc-400 font-light leading-relaxed max-w-md mb-8">
+                Every dish is a performance. Get a glimpse of the heat, the precision, and the passion that Chef Buster brings to the kitchen every single day. 
+            </p>
+            <a href="https://www.facebook.com/chefbustercuisine/" target="_blank" class="inline-flex items-center gap-3 border border-white/20 px-6 py-3 text-xs tracking-widest hover:bg-white hover:text-black transition-all rounded-full group">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="group-hover:text-[#1877F2] transition-colors"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                FOLLOW FOR MORE
+            </a>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="bg-[#050505] py-24">
+        <div class="max-w-7xl mx-auto px-6 mb-12 flex justify-between items-end">
+            <h2 class="text-4xl">The Scene</h2>
+            <a href="https://www.facebook.com/chefbustercuisine/" target="_blank" class="text-xs tracking-widest text-zinc-500 hover:text-white transition-colors">@CHEFBUSTERCUISINE</a>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-1 md:gap-2 px-1 md:px-2">
+            <div class="aspect-square bg-zinc-900 overflow-hidden relative group">
+                <img src="https://scontent.fmnl3-4.fna.fbcdn.net/v/t39.30808-6/528217413_1192493756228652_8006095450052324265_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeHu4mE9CJVIPipunQp61VqIM_32S3_vTYYz_fZLf-9Nhgzeox_m6_EdEVlLqNsn5Ybo6lJi4g39vuECsww4P-VV&_nc_ohc=aQXpJdYOXk8Q7kNvwGu2p-4&_nc_oc=Adl8Y_75rL_iNYW8PJi4Sblsq-Ztzs-gLkarmZRVbTeSMP1uOyC2T6qJ0pmsWZjvLbA&_nc_zt=23&_nc_ht=scontent.fmnl3-4.fna&_nc_gid=VPfBJofR2xDHebRzGj4MEQ&oh=00_AfsizzJ67t7ElMFQbGNtVW58xJuq7ahx419WWpyOYSPVfA&oe=69A44528" alt="Chef plating" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
+            </div>
+            <div class="aspect-square bg-zinc-900 overflow-hidden relative group">
+                <img src="https://scontent.fmnl37-1.fna.fbcdn.net/v/t39.30808-6/492972714_1143560461121982_3219728031064754506_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=109&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeE62eGAITy2ojA-fPr40pnbYMldN_iveIlgyV03-K94iaNpXkgDXTwP7WXjT11FdJuZuBgOzs_5peLL4UHSxZth&_nc_ohc=6ASNN-X119gQ7kNvwHKR3ch&_nc_oc=Adlbvh9tPNypHMXNWvdLlyVopM37t5KzGtBQD2LZIwCe5YmxNI54rTOtebMET8lNU8s&_nc_zt=23&_nc_ht=scontent.fmnl37-1.fna&_nc_gid=e5Z4q-aEw_cf9BP2-VjHCw&oh=00_AfsA8XtoV5JoX6DFBYo5k9zqIXOei9DoRtixsXNdJOajBg&oe=69A42AB1" alt="Gourmet dish" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
+            </div>
+            <div class="aspect-square bg-zinc-900 overflow-hidden relative group">
+                <img src="https://scontent.fmnl3-2.fna.fbcdn.net/v/t39.30808-6/487382669_1090885009722861_8861494480303466975_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeFQafZyXxRxEnHs6EGYLh7_FIduXpumhBoUh25em6aEGobKjtdyGIH1Xel0SJf3HS_dMDKwdD1JlOpCbRO5qjTR&_nc_ohc=yY4kBBE3xq8Q7kNvwG0mogH&_nc_oc=AdngDxS68Va43jbh7Of7xsRo0Gs8cNyWAGPnJbiTNk3ApE72FyFI0rzsy-va5AZ6KME&_nc_zt=23&_nc_ht=scontent.fmnl3-2.fna&_nc_gid=2Hco8y48qmWSqa0PjhGrMg&oh=00_AftxLupNHeOTPxIYyY4HEVFRj9h5p6SiidG940tiNrSHdw&oe=69A43002" alt="Wine" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
+            </div>
+            <div class="aspect-square bg-zinc-900 overflow-hidden relative group">
+                <img src="https://scontent.fmnl3-4.fna.fbcdn.net/v/t39.30808-6/486737975_1089247919886570_3906021598953659397_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeFh52JA5fnYEx-7zRBnLxgXbp0-TXz8GSNunT5NfPwZIy5yIkTz8JuCV4_eoTJbuAQRBT-A0iBSV4AHTYx8sFGQ&_nc_ohc=K0fHDGdAd7YQ7kNvwEx0hf7&_nc_oc=AdkolIy-NVaqwSKsNPFRRu3prdHGY7n9gNABmEC73esoQavXgcvzxWeXOfAAFEV5Meg&_nc_zt=23&_nc_ht=scontent.fmnl3-4.fna&_nc_gid=sj-64i6Z2WeQzDMWJuCAPg&oh=00_Afug-I7YuvTGHC7VhN0LpxljQybQQXNS4OUzxi_7_eMvtQ&oe=69A437DB" alt="Chef Buster dish" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Form Section -->
+    <section id="reservation" class="py-16 md:py-24 px-4 md:px-6 relative">
+        <!-- Background element - Scaled down for mobile to prevent performance lag -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] md:w-[800px] md:h-[800px] bg-amber-900/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto bg-[#0a0a0c] p-6 md:p-16 border border-white/5 shadow-2xl relative overflow-hidden">
+            <!-- Decorative corner lines -->
+            <div class="absolute top-0 left-0 w-8 h-8 border-t border-l border-white/20"></div>
+            <div class="absolute top-0 right-0 w-8 h-8 border-t border-r border-white/20"></div>
+            <div class="absolute bottom-0 left-0 w-8 h-8 border-b border-l border-white/20"></div>
+            <div class="absolute bottom-0 right-0 w-8 h-8 border-b border-r border-white/20"></div>
+
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl mb-3">Reservations</h2>
+                <p class="text-zinc-500 font-light">Our online booking system is launching soon.</p>
+            </div>
+
+            <form id="reservation-form" class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-6 opacity-50 pointer-events-none">
+                    <div class="space-y-2">
+                        <label class="text-xs tracking-widest text-zinc-400 uppercase">Full Name</label>
+                        <input type="text" required class="w-full bg-[#111113] border border-white/10 p-4 text-white focus:outline-none focus:border-amber-500 transition-colors rounded-none placeholder:text-zinc-700" placeholder="John Doe">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs tracking-widest text-zinc-400 uppercase">Phone Number</label>
+                        <input type="tel" required class="w-full bg-[#111113] border border-white/10 p-4 text-white focus:outline-none focus:border-amber-500 transition-colors rounded-none placeholder:text-zinc-700" placeholder="+63 900 000 0000">
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6 opacity-50 pointer-events-none">
+                    <div class="space-y-2">
+                        <label class="text-xs tracking-widest text-zinc-400 uppercase">Date</label>
+                        <input type="date" required class="w-full bg-[#111113] border border-white/10 p-4 text-white focus:outline-none focus:border-amber-500 transition-colors rounded-none custom-date-input" style="color-scheme: dark;">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs tracking-widest text-zinc-400 uppercase">Time</label>
+                        <input type="time" required class="w-full bg-[#111113] border border-white/10 p-4 text-white focus:outline-none focus:border-amber-500 transition-colors rounded-none" style="color-scheme: dark;">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs tracking-widest text-zinc-400 uppercase">Guests</label>
+                        <select class="w-full bg-[#111113] border border-white/10 p-4 text-white focus:outline-none focus:border-amber-500 transition-colors rounded-none appearance-none">
+                            <option>1 Person</option>
+                            <option selected>2 People</option>
+                            <option>3 People</option>
+                            <option>4 People</option>
+                            <option>5 People</option>
+                            <option>6+ People (Group)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-2 opacity-50 pointer-events-none">
+                    <label class="text-xs tracking-widest text-zinc-400 uppercase">Special Requests</label>
+                    <textarea rows="3" class="w-full bg-[#111113] border border-white/10 p-4 text-white focus:outline-none focus:border-amber-500 transition-colors rounded-none placeholder:text-zinc-700" placeholder="Celebrating a birthday? Let us know..."></textarea>
+                </div>
+
+                <button type="button" disabled class="w-full bg-zinc-800/80 text-zinc-400 font-bold text-lg accent-font py-5 cursor-not-allowed transition-all duration-300 border border-white/10">
+                    COMING SOON
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 360 Street View Location Section -->
+    <section id="location" class="relative w-full h-[500px] md:h-[700px] bg-black border-t border-white/10 group">
+        
+        <!-- Interactive Overlay (Click to Enter) -->
+        <div id="street-view-overlay" class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/70 backdrop-blur-sm cursor-pointer transition-all duration-500 hover:bg-black/50">
+            <div class="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-6 border border-white/20 group-hover:scale-110 group-hover:border-amber-500 transition-all duration-300 shadow-2xl">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-white group-hover:text-amber-500 transition-colors"><path d="M2 12A10 10 0 1 0 22 12A10 10 0 1 0 2 12"></path><path d="M2 12 Q 12 22 22 12 Q 12 2 2 12"></path><path d="M12 2 L 12 22"></path></svg>
+            </div>
+            <h3 class="text-3xl md:text-5xl accent-font text-white tracking-widest drop-shadow-md mb-3">360° STREET VIEW</h3>
+            <p class="text-zinc-400 text-sm tracking-[0.2em] uppercase font-light">Click to explore Chef Buster Cuisine</p>
+        </div>
+
+        <!-- The 360 iFrame (Replace the src link here with your specific Street View embed link!) -->
+        <iframe 
+            id="street-view-iframe"
+            src="https://maps.google.com/maps?q=Chef+Buster+Cuisine,+Naga+City&t=&z=19&ie=UTF8&iwloc=&output=embed" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade"
+            class="absolute inset-0 w-full h-full grayscale-[0.8] opacity-70 transition-all duration-1000">
+        </iframe>
+        
+        <!-- Inner shadow to blend edges into the dark theme -->
+        <div class="absolute inset-0 z-10 pointer-events-none shadow-[inset_0_0_100px_rgba(0,0,0,1)]"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/10 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-12 mb-16">
+            
+            <!-- Brand Column -->
+            <div class="md:col-span-4">
+                <div class="w-16 h-16 mb-4 rounded-xl overflow-hidden border border-white/20">
+                    <img src="https://scontent.fmnl7-1.fna.fbcdn.net/v/t39.30808-1/293062451_415344233943612_2309683579709414901_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=103&ccb=1-7&_nc_sid=2d3e12&_nc_eui2=AeFZGORM45__06RNRFhA7odIV48hctS7Bp5XjyFy1LsGnipVw0pb3MoietSBCjBKxvrE3CWrjE0ezyHE3cQ9w0sZ&_nc_ohc=aPRslW1vUFcQ7kNvwGFlI-Y&_nc_oc=AdlGruDqsQD7vhoAsy08jT-XdgRU0PNiYz4oOqg2n_Lc9EFPq0ZXxS3dFcdKHq0BdDBiclx5OlQclogRIsPuzsYI&_nc_zt=24&_nc_ht=scontent.fmnl7-1.fna&_nc_gid=hVkI6AOiixdyzG0MNFXfew&oh=00_AfuSJUfbShJpPyq7LjhfpGxew3Bzr-FH_14v0Fe6XsCVEw&oe=69A41A04" alt="Chef Buster Logo" class="w-full h-full object-cover">
+                </div>
+                <p class="text-zinc-500 text-sm font-light mb-6 max-w-sm">
+                    Gourmet comfort food crafted with passion. Join Chef Buster for an unforgettable culinary experience right in the heart of the city.
+                </p>
+                <div class="flex space-x-4">
+                    <!-- Social Icons (SVG) -->
+                    <a href="https://www.facebook.com/chefbustercuisine/" target="_blank" class="w-10 h-10 border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-colors rounded-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-colors rounded-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Links Column -->
+            <div class="md:col-span-2 md:col-start-7">
+                <h4 class="text-white mb-6">Explore</h4>
+                <ul class="space-y-4 text-sm text-zinc-500">
+                    <li><a href="#events" class="hover:text-amber-500 transition-colors">Events & Promos</a></li>
+                    <li><a href="#menu" class="hover:text-amber-500 transition-colors">Food Menu</a></li>
+                    <li><a href="#" class="hover:text-amber-500 transition-colors">Drinks List</a></li>
+                    <li><a href="#gallery" class="hover:text-amber-500 transition-colors">Gallery</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact/Location Column -->
+            <div class="md:col-span-4">
+                <h4 class="text-white mb-6">Visit Us</h4>
+                <ul class="space-y-4 text-sm text-zinc-500 font-light">
+                    <li class="flex items-start gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-500 mt-0.5 shrink-0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <a href="https://maps.app.goo.gl/XEqMCiq98SHnRpfG6" target="_blank" class="hover:text-amber-500 transition-colors">
+                            Chef Buster Cuisine<br>Naga City, Camarines Sur
+                        </a>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-500 shrink-0"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        +63 912 345 6789
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-500 shrink-0"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        Daily: 11:00 AM - 12:00 AM
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-xs text-zinc-600 font-light tracking-widest uppercase">
+                &copy; 2026 Chef Buster Cuisine. All rights reserved.
+            </div>
+            <div class="text-xs text-zinc-600 font-light flex gap-4">
+                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-3"></div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Navbar blur effect on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-black/90');
+                nav.classList.remove('bg-black/60');
+            } else {
+                nav.classList.add('bg-black/60');
+                nav.classList.remove('bg-black/90');
+            }
+        });
+
+        // Custom Toast Notification System
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            // Set styles based on type
+            const borderColor = type === 'success' ? 'border-green-500/50' : 'border-red-500/50';
+            const iconColor = type === 'success' ? 'text-green-500' : 'text-red-500';
+            const iconSvg = type === 'success' 
+                ? '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>'
+                : '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>';
+
+            toast.className = `bg-[#111113] text-white p-4 rounded shadow-2xl border ${borderColor} flex items-center gap-3 w-[85vw] md:w-auto md:min-w-[300px] toast-enter`;
+            
+            toast.innerHTML = `
+                <div class="${iconColor}">${iconSvg}</div>
+                <div class="flex-1">
+                    <h4 class="text-sm font-bold uppercase tracking-wider mb-1">${type === 'success' ? 'Confirmed' : 'Error'}</h4>
+                    <p class="text-xs text-zinc-400">${message}</p>
+                </div>
+            `;
+
+            container.appendChild(toast);
+
+            // Remove toast after 4 seconds
+            setTimeout(() => {
+                toast.classList.remove('toast-enter');
+                toast.classList.add('toast-exit');
+                setTimeout(() => toast.remove(), 300); // Wait for exit animation
+            }, 4000);
+        }
+
+        // Reservation Form Submission handler
+        document.getElementById('reservation-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent page reload
+            
+            // In a real app, you'd send data to a backend here.
+            // For now, we simulate a successful booking.
+            
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = 'PROCESSING...';
+            btn.disabled = true;
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            setTimeout(() => {
+                showToast("Your reservation has been received. We look forward to hosting you!");
+                this.reset(); // Clear the form
+                
+                // Reset button
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-75', 'cursor-not-allowed');
+            }, 1000);
+        });
+
+        // Video Mute/Unmute Logic
+        const video = document.getElementById('promo-video');
+        const muteBtn = document.getElementById('mute-btn');
+        const muteIcon = document.getElementById('mute-icon');
+        const unmuteIcon = document.getElementById('unmute-icon');
+
+        muteBtn.addEventListener('click', () => {
+            // Toggle muted state
+            if (video.muted) {
+                video.muted = false;
+                // Switch to "volume up" icon
+                muteIcon.classList.add('hidden');
+                unmuteIcon.classList.remove('hidden');
+            } else {
+                video.muted = true;
+                // Switch to "muted" icon
+                muteIcon.classList.remove('hidden');
+                unmuteIcon.classList.add('hidden');
+            }
+        });
+
+        // Day/Night Background Toggle Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const heroSection = document.getElementById('hero-section');
+        const toggleCircle = document.getElementById('toggle-circle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+
+        let isNightMode = true;
+
+        themeToggleBtn.addEventListener('click', () => {
+            isNightMode = !isNightMode;
+            
+            if (isNightMode) {
+                // Switch to Night
+                heroSection.classList.add('hero-night');
+                heroSection.classList.remove('hero-day');
+                toggleCircle.classList.add('translate-x-6');
+                toggleCircle.classList.remove('translate-x-0');
+                moonIcon.classList.add('text-amber-500');
+                moonIcon.classList.remove('text-zinc-500');
+                sunIcon.classList.add('text-zinc-500');
+                sunIcon.classList.remove('text-amber-500');
+            } else {
+                // Switch to Day
+                heroSection.classList.add('hero-day');
+                heroSection.classList.remove('hero-night');
+                toggleCircle.classList.remove('translate-x-6');
+                toggleCircle.classList.add('translate-x-0');
+                sunIcon.classList.add('text-amber-500');
+                sunIcon.classList.remove('text-zinc-500');
+                moonIcon.classList.add('text-zinc-500');
+                moonIcon.classList.remove('text-amber-500');
+            }
+        });
+
+        // 360 Street View Interaction Logic
+        const streetViewOverlay = document.getElementById('street-view-overlay');
+        const streetViewIframe = document.getElementById('street-view-iframe');
+
+        if (streetViewOverlay) {
+            streetViewOverlay.addEventListener('click', () => {
+                // Fade out overlay
+                streetViewOverlay.style.opacity = '0';
+                setTimeout(() => {
+                    streetViewOverlay.style.display = 'none';
+                }, 500);
+                
+                // Bring map to full color and opacity
+                if (streetViewIframe) {
+                    streetViewIframe.classList.remove('grayscale-[0.8]', 'opacity-70');
+                    streetViewIframe.classList.add('grayscale-0', 'opacity-100');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
